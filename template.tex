@@ -1,0 +1,130 @@
+\documentclass{beamer}
+\usepackage{hyperref}
+
+% other packages
+\usepackage{amsmath,amsfonts,amsthm}
+\usepackage{xcolor,multicol,booktabs}
+\usepackage{graphicx,listings}
+\usepackage{tikz}
+
+% MPI-SP beamer theme
+\usepackage{mpi-sp}
+
+\newtheorem{defn}{Def}[section]
+\newtheorem{thrm}{Theorem}[section]
+
+\author{Xingyu Xie}
+\title{Presentation Title}
+\subtitle{Optional Subtitle}
+\institute{Max-Planck Institute for Security and Privacy}
+\date{\today}
+
+% listings style (matches the original slides)
+\definecolor{deepblue}{rgb}{0,0,0.5}
+\definecolor{deepred}{rgb}{0.6,0,0}
+\definecolor{deepgreen}{rgb}{0,0.5,0}
+\definecolor{halfgray}{gray}{0.55}
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries\color{deepblue},
+    emphstyle=\ttfamily\color{deepred},
+    stringstyle=\color{deepgreen},
+    numbers=left,
+    numberstyle=\small\color{halfgray},
+    rulesepcolor=\color{red!20!green!20!blue!20},
+    frame=shadowbox,
+}
+
+\begin{document}
+
+% ---------- Title ----------
+\begin{frame}
+    \titlepage
+    \begin{figure}[htpb]
+        \begin{center}
+            \includegraphics[width=.6\linewidth]{pic/logo.pdf}
+        \end{center}
+    \end{figure}
+\end{frame}
+
+% ---------- Outline ----------
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+% ---------- Section 1 ----------
+\section{Introduction}
+
+\begin{frame}{Bullet points}
+    \begin{itemize}
+        \item First point
+        \item Second point
+        \begin{itemize}
+            \item A nested point
+        \end{itemize}
+        \item<2-> A point revealed on the second click
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Blocks}
+    \begin{block}{A block}
+        Regular block in the MPI-SP color.
+    \end{block}
+    \begin{exampleblock}{An example block}
+        Example block with inverted colors.
+    \end{exampleblock}
+    \begin{alertblock}{An alert block}
+        For warnings and caveats.
+    \end{alertblock}
+\end{frame}
+
+% ---------- Section 2 ----------
+\section{Main Content}
+
+\begin{frame}{Two columns}
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            Text on the left, e.g.\ an explanation of the figure or
+            code shown on the right.
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}
+                \node[draw, rounded corners, fill=mpi-sp!15] {A TikZ figure};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Math and theorems}
+    \begin{defn}[Constant-time]
+        A program is \emph{constant-time} if its leakage does not
+        depend on secret inputs.
+    \end{defn}
+    \begin{thrm}
+        For all $x, y \in \mathbb{N}$: $x + y = y + x$.
+    \end{thrm}
+\end{frame}
+
+\begin{frame}[fragile]{Code listing}
+    \begin{lstlisting}[language=C]
+int add(int x, int y) {
+    return x + y;
+}
+    \end{lstlisting}
+\end{frame}
+
+% ---------- Conclusion ----------
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item Summary of the main results
+        \item Future work
+    \end{itemize}
+    \vfill
+    \centering
+    {\Large Thank you! Questions?}
+\end{frame}
+
+\end{document}
